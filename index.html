@@ -4,7 +4,149 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shreya N | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#about" class="brand">Shreya N</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="about" class="section about-section">
+      <div class="about-content">
+        <img
+          src="images/profile.svg"
+          alt="Profile avatar of Shreya N, Computer Science undergraduate"
+          class="profile-photo"
+          width="160"
+          height="160"
+        />
+        <div class="about-text">
+          <h1>Hi, I'm Shreya N</h1>
+          <p class="subtitle">Computer Science Undergraduate &bull; BMS College of Engineering, Bengaluru</p>
+          <p>
+            I'm a B.E. Computer Science student passionate about full-stack web development,
+            mobile app development, and clean UI/UX design. I enjoy building practical applications
+            using HTML, CSS, JavaScript, React, Node.js, MongoDB, Java, and Python.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <h2>Technical Skills</h2>
+        <ul class="skills-list" aria-label="Technical Skills">
+          <li class="badge">HTML5</li>
+          <li class="badge">CSS3</li>
+          <li class="badge">JavaScript</li>
+          <li class="badge">React.js</li>
+          <li class="badge">Node.js</li>
+          <li class="badge">MongoDB</li>
+          <li class="badge">MySQL</li>
+          <li class="badge">Java</li>
+          <li class="badge">Python</li>
+          <li class="badge">C / C++</li>
+          <li class="badge">Git</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects-section">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <h3>Blood Donation Mobile Application</h3>
+            <p>
+              Mobile app with a Firebase backend for donor matching, eligibility screening,
+              and real-time emergency blood requests.
+            </p>
+            <ul class="card-tags" aria-label="Technologies used">
+              <li class="badge">Flutter</li>
+              <li class="badge">Kotlin / Java</li>
+              <li class="badge">Firebase</li>
+              <li class="badge">Android Studio</li>
+            </ul>
+          </div>
+          <a href="#" class="project-link">View Project &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>College Clubs Community</h3>
+            <p>
+              Full-stack MERN portal featuring JWT authentication, role-based access control,
+              club discovery, and event listings.
+            </p>
+            <ul class="card-tags" aria-label="Technologies used">
+              <li class="badge">MongoDB</li>
+              <li class="badge">Express.js</li>
+              <li class="badge">React.js</li>
+              <li class="badge">Node.js</li>
+            </ul>
+          </div>
+          <a href="#" class="project-link">View Project &rarr;</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              Single-page portfolio built from scratch using semantic HTML5,
+              CSS variables, and Flexbox layouts.
+            </p>
+            <ul class="card-tags" aria-label="Technologies used">
+              <li class="badge">HTML5</li>
+              <li class="badge">CSS3</li>
+              <li class="badge">Flexbox</li>
+            </ul>
+          </div>
+          <a href="#" class="project-link">View Project &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <h2>Contact</h2>
+      <p>
+        I'm open to web development internships, collaborations, and tech discussions.
+        Feel free to reach out!
+      </p>
+      <ul class="contact-links">
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:shreyan.cs24@bmsce.ac.in">shreyan.cs24@bmsce.ac.in</a>
+        </li>
+        <li>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/shreya-n-7b211737a" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/shreya-n-7b211737a
+          </a>
+        </li>
+        <li>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/Shreya00320" target="_blank" rel="noopener noreferrer">
+            github.com/Shreya00320
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Shreya N. Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
 </body>
 </html>
