@@ -10,7 +10,18 @@
   <header class="site-header">
     <nav class="navbar container" aria-label="Primary Navigation">
       <a href="#about" class="brand">Shreya N</a>
-      <ul class="nav-links">
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+      <ul id="primary-nav" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -63,57 +74,14 @@
 
     <section id="projects" class="section projects-section">
       <h2>Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div>
-            <h3>Blood Donation Mobile Application</h3>
-            <p>
-              Mobile app with a Firebase backend for donor matching, eligibility screening,
-              and real-time emergency blood requests.
-            </p>
-            <ul class="card-tags" aria-label="Technologies used">
-              <li class="badge">Flutter</li>
-              <li class="badge">Kotlin / Java</li>
-              <li class="badge">Firebase</li>
-              <li class="badge">Android Studio</li>
-            </ul>
-          </div>
-          <a href="#" class="project-link">View Project &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <h3>College Clubs Community</h3>
-            <p>
-              Full-stack MERN portal featuring JWT authentication, role-based access control,
-              club discovery, and event listings.
-            </p>
-            <ul class="card-tags" aria-label="Technologies used">
-              <li class="badge">MongoDB</li>
-              <li class="badge">Express.js</li>
-              <li class="badge">React.js</li>
-              <li class="badge">Node.js</li>
-            </ul>
-          </div>
-          <a href="#" class="project-link">View Project &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <h3>Personal Portfolio Website</h3>
-            <p>
-              Single-page portfolio built from scratch using semantic HTML5,
-              CSS variables, and Flexbox layouts.
-            </p>
-            <ul class="card-tags" aria-label="Technologies used">
-              <li class="badge">HTML5</li>
-              <li class="badge">CSS3</li>
-              <li class="badge">Flexbox</li>
-            </ul>
-          </div>
-          <a href="#" class="project-link">View Project &rarr;</a>
-        </article>
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="All">All</button>
+        <button type="button" class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
+        <button type="button" class="filter-btn" data-filter="JavaScript">JavaScript</button>
+        <button type="button" class="filter-btn" data-filter="React.js">React.js</button>
+        <button type="button" class="filter-btn" data-filter="Flutter">Flutter</button>
       </div>
+      <div id="projects-grid" class="projects-grid"></div>
     </section>
 
     <section id="contact" class="section contact-section">
@@ -145,8 +113,10 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Shreya N. Built with HTML &amp; CSS.</p>
+      <p>&copy; 2026 Shreya N. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
