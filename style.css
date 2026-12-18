@@ -1,9 +1,32 @@
 :root {
+  --bg-color: #f8fafc;
+  --surface-color: #ffffff;
+  --text-color: #1e293b;
+  --muted-text: #475569;
+  --accent-color: #6d28d9;
+  --border-color: #e2e8f0;
+  --control-border: #cbd5e1;
+  --hover-bg: #f1f5f9;
+  --badge-bg: #ede9fe;
+  --badge-border: #ddd6fe;
+  --error-color: #dc2626;
+  --card-shadow: rgba(15, 23, 42, 0.08);
+  --font-main: "Segoe UI", Arial, sans-serif;
+}
+
+body.dark {
   --bg-color: #13111c;
   --surface-color: #1e1b2e;
   --text-color: #f3f0ff;
+  --muted-text: #c4b5fd;
   --accent-color: #a78bfa;
-  --font-main: "Segoe UI", Arial, sans-serif;
+  --border-color: #2d2844;
+  --control-border: #3a325a;
+  --hover-bg: #29243d;
+  --badge-bg: #26213b;
+  --badge-border: #3a325a;
+  --error-color: #f87171;
+  --card-shadow: rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -21,6 +44,7 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 img {
@@ -36,10 +60,11 @@ img {
 /* navbar */
 .site-header {
   background-color: var(--surface-color);
-  border-bottom: 1px solid #2d2844;
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .navbar {
@@ -58,6 +83,32 @@ img {
   text-decoration: none;
 }
 
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  outline: none;
+}
+
 .menu-toggle {
   display: flex;
   flex-direction: column;
@@ -67,7 +118,7 @@ img {
   height: 40px;
   padding: 8px;
   background-color: transparent;
-  border: 1px solid #3a325a;
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -124,14 +175,14 @@ img {
 .nav-links a:hover,
 .nav-links a:focus-visible {
   color: var(--accent-color);
-  background-color: #29243d;
+  background-color: var(--hover-bg);
   outline: none;
 }
 
 /* sections */
 .section {
   padding: 40px 0;
-  border-bottom: 1px solid #262138;
+  border-bottom: 1px solid var(--border-color);
   scroll-margin-top: 72px;
 }
 
@@ -211,7 +262,7 @@ img {
 }
 
 .btn-outline:hover {
-  background-color: #29243d;
+  background-color: var(--hover-bg);
 }
 
 /* skills and tags */
@@ -242,8 +293,8 @@ img {
   padding: 4px 12px;
   font-size: 13px;
   color: var(--accent-color);
-  background-color: #26213b;
-  border: 1px solid #3a325a;
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
   border-radius: 20px;
 }
 
@@ -262,7 +313,7 @@ img {
   font-weight: 600;
   color: var(--text-color);
   background-color: var(--surface-color);
-  border: 1px solid #3a325a;
+  border: 1px solid var(--control-border);
   border-radius: 20px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -296,10 +347,10 @@ img {
   gap: 18px;
   background-color: var(--surface-color);
   padding: 22px;
-  border: 1px solid #2d2844;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .project-card:hover {
@@ -309,6 +360,7 @@ img {
 .project-card h3 {
   font-size: 19px;
   margin-bottom: 10px;
+  overflow-wrap: anywhere;
 }
 
 .project-card p {
@@ -329,8 +381,107 @@ img {
 
 .empty-projects {
   grid-column: 1 / -1;
-  color: #c4b5fd;
+  color: var(--muted-text);
   font-size: 15px;
+}
+
+/* github repos */
+.repos-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.repos-header h2 {
+  margin-bottom: 0;
+}
+
+.repo-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.language-select {
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.language-select:focus-visible {
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+.repos-status {
+  color: var(--muted-text);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.repos-status.is-hidden {
+  display: none;
+}
+
+.repos-status.is-error {
+  color: var(--error-color);
+  font-weight: 600;
+}
+
+.repo-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.repo-stars {
+  font-size: 14px;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.repo-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.repo-updated {
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+.retry-btn {
+  margin-left: 10px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.retry-btn:hover,
+.retry-btn:focus-visible {
+  background-color: var(--hover-bg);
+  outline: none;
 }
 
 /* contact */
@@ -355,10 +506,11 @@ img {
 /* footer */
 .site-footer {
   background-color: var(--surface-color);
-  border-top: 1px solid #2d2844;
+  border-top: 1px solid var(--border-color);
   padding: 20px 0;
   text-align: center;
   font-size: 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* tablet */
@@ -381,11 +533,18 @@ img {
   }
 
   .nav-links {
+    order: 2;
     display: flex;
     flex-direction: row;
     width: auto;
+    margin-left: auto;
+    margin-right: 12px;
     gap: 12px;
     padding-top: 0;
+  }
+
+  .nav-controls {
+    order: 3;
   }
 
   .nav-links a {
